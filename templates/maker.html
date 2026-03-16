@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio/CV Maker</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">PortaCV</div>
+
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger Icon -->
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'maker' %}">Portfolio/CV Maker</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Maker Section -->
+    <section class="maker">
+        <h2>What do you want to create?</h2>
+        <div class="choice-buttons">
+            <div class="choice-card" id="portfolioBtn">
+                <a href="{% url 'portfolioform' %}">
+                <h3>Portfolio</h3>
+                <p>Showcase your projects, skills, and achievements in a modern portfolio.</p>
+                </a>
+            </div>
+            <div class="choice-card" id="cvBtn">
+                <a href="{% url 'cvform' %}">
+                <h3>CV</h3>
+                <p>Create a professional CV with your education, experience, and skills.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

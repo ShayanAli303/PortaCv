@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ data.name|default:"CV" }}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body { font-family: 'Roboto', sans-serif; background:#fafafa; color:#333; margin:0; padding:20px; }
+.cv-container { max-width:1100px; margin:auto; background:#fff; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); display:grid; grid-template-columns:1fr 2fr; overflow:hidden; }
+.cv-sidebar { background:#2c3e50; color:#ecf0f1; padding:30px 25px; }
+.cv-sidebar h1 { font-size:2rem; margin-bottom:10px; word-wrap:break-word; }
+.cv-sidebar p { font-size:0.95rem; line-height:1.4; margin-bottom:25px; word-wrap:break-word; }
+.cv-sidebar .section h2 { font-size:1.1rem; border-bottom:2px solid #3498db; padding-bottom:5px; margin-bottom:12px; text-transform:uppercase; color:#3498db; }
+.cv-sidebar ul { list-style:none; padding:0; margin:0; }
+.cv-sidebar ul li { margin-bottom:8px; font-size:0.9rem; }
+.cv-main { padding:40px; }
+.cv-main .section { margin-bottom:30px; }
+.cv-main .section h2 { font-size:1.3rem; color:#3498db; margin-bottom:15px; border-bottom:2px solid #ddd; padding-bottom:6px; text-transform:uppercase; }
+.cv-main .section ul { list-style:disc inside; padding-left:10px; }
+.links a { display:inline-block; margin-right:15px; color: #fff; text-decoration:none; font-weight:500; }
+.links a:hover { text-decoration:underline; color: #fff; }
+.links a i { margin-right:6px; }
+.cv-sidebar .links a {
+    color: #fff !important;   /* force white color */
+    text-decoration: none !important;  /* remove underline */
+}
+
+.cv-sidebar .links a:hover {
+    color: #fff !important;   /* keep white on hover */
+    text-decoration: underline !important; /* optional underline */
+}
+.back-btn, .download-btn { position:fixed; top:20px; padding:8px 15px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:bold; transition:background 0.3s; z-index:999; }
+.back-btn { left:20px; background:#ffd93d; color:#333; }
+.download-btn { right:20px;  background:#ffd93d; color:#333; }
+.back-btn:hover { background:#333;color:#fff; }
+.download-btn:hover { background:#333;color:#fff; }
+
+@media (max-width:900px){ .cv-container{ grid-template-columns:1fr; } .cv-main{ padding:20px; } .cv-sidebar{ padding:20px; } }
+</style>
+</head>
+<body>
+
+<a href="{% url 'templates' %}" class="back-btn">← Back</a>
+<button id="downloadBtn" class="download-btn">Download PDF</button>
+
+<div class="cv-container" id="cvContent">
+  <div class="cv-sidebar">
+    <div id="name-section">
+      <h1 id="name">{{ data.name|default:"John Doe" }}</h1>
+      <p id="about">{{ data.about|default:"Innovative software engineer." }}</p>
+    </div>
+
+    <div class="section" id="skills-section">
+      <h2>Skills</h2>
+      <ul>
+        {% for skill in data.skills %}
+          <li>{{ skill }}</li>
+        {% empty %}
+          <li>No skills added</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="section contact-info" id="contact-section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:{{ data.email }}">{{ data.email|default:"example@email.com" }}</a></p>
+      <p>Phone: <a href="tel:{{ data.phone }}">{{ data.phone|default:"+1234567890" }}</a></p>
+      {% if data.github %}<p>GitHub: <a href="{{ data.github }}">{{ data.github }}</a></p>{% endif %}
+      {% if data.linkedin %}<p>LinkedIn: <a href="{{ data.linkedin }}">{{ data.linkedin }}</a></p>{% endif %}
+    </div>
+  </div>
+
+  <div class="cv-main">
+    <div class="section" id="education-section">
+      <h2>Education</h2>
+      <ul>
+        {% for edu in data.education %}
+          <li>{{ edu }}</li>
+        {% empty %}
+          <li>Not provided</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="section" id="experience-section">
+      <h2>Experience</h2>
+      <ul>
+        {% for exp in data.experience %}
+          <li>{{ exp }}</li>
+        {% empty %}
+          <li>No experience added</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="section" id="projects-section">
+      <h2>Projects</h2>
+      <ul>
+        {% for proj in data.projects %}
+          <li>{{ proj }}</li>
+        {% empty %}
+          <li>No projects added</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  const element=document.getElementById("cvContent");
+  html2pdf().set({margin:0.5, filename:'{{ data.name|default:"CV" }}.pdf', image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2}, jsPDF:{unit:'in', format:'letter', orientation:'portrait'}}).from(element).save();
+});
+
+// Hide empty sections dynamically
+const sections = [
+  {id:'name-section',contentIds:['name','about']},
+  {id:'education-section',contentIds:[]},
+  {id:'experience-section',contentIds:[]},
+  {id:'skills-section',contentIds:[]},
+  {id:'projects-section',contentIds:[]},
+  {id:'contact-section',contentIds:[]}
+];
+sections.forEach(sec=>{
+  const sectionEl=document.getElementById(sec.id);
+  let hasContent=false;
+  if(sec.contentIds.length>0){
+    sec.contentIds.forEach(cid=>{
+      const el=document.getElementById(cid);
+      if(el && el.textContent.trim()!=='') hasContent=true;
+    });
+  } else { if(sectionEl && sectionEl.textContent.trim()!=='') hasContent=true; }
+  if(!hasContent && sectionEl) sectionEl.style.display='none';
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ data.name|default:"John Doe" }} - CV</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src ="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f4f4;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cv-container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px 30px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    .cv-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .cv-header h1 {
+        margin-bottom: 5px;
+        font-size: 2rem;
+        color: #333;
+        word-wrap: break-word;
+    }
+
+    .cv-header p {
+        font-style: italic;
+        color: #777;
+        word-wrap: break-word;
+    }
+
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #ffd93d;
+        border-bottom: 2px solid #ffd93d;
+        display: inline-block;
+        padding-bottom: 3px;
+    }
+
+    .section ul {
+        list-style: disc inside;
+        padding-left: 10px;
+    }
+
+    .contact-info a {
+        text-decoration: none;
+        color: #333;
+        word-wrap: break-word;
+    }
+
+    .contact-info a:hover {
+        color: #ffd93d;
+    }
+
+    .links i {
+        margin-right: 6px;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        background: #ffd93d;
+        color: #333;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        transition: background 0.3s;
+        z-index: 999;
+    }
+
+    .back-btn:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    @media (max-width: 768px) {
+        .cv-container {
+            padding: 15px 20px;
+            margin: 10px;
+        }
+
+        .cv-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .section h2 {
+            font-size: 1rem;
+        }
+
+        .back-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<a href="{% url 'templates' %}" class="back-btn">← Back to Templates</a>
+<button id="downloadbtn" class="back-btn" style="right: 15px; left: auto;">Download PDF</button>
+
+<div class="cv-container" id="cv-container">
+    <div class="cv-header" id="name-section">
+        <h1 id="name">{{ data.name|default:"John Doe" }}</h1>
+        <p id="about">{{ data.about|default:"A passionate software engineer." }}</p>
+    </div>
+
+    <div class="section" id="education-section">
+        <h2>Education</h2>
+        <ul>
+            {% for edu in data.education %}
+                <li>{{ edu }}</li>
+            {% empty %}
+                <li>Not provided</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section" id="experience-section">
+        <h2>Experience</h2>
+        <ul>
+            {% for exp in data.experience %}
+                <li>{{ exp }}</li>
+            {% empty %}
+                <li>No experience added</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section" id="skills-section">
+        <h2>Skills</h2>
+        <ul>
+            {% for skill in data.skills %}
+                <li>{{ skill }}</li>
+            {% empty %}
+                <li>No skills added</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section" id="projects-section">
+        <h2>Projects</h2>
+        <ul>
+            {% for proj in data.projects %}
+                <li>{{ proj }}</li>
+            {% empty %}
+                <li>No projects added</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="section contact-info" id="contact-section">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:{{ data.email }}">{{ data.email|default:"example@email.com" }}</a></p>
+        <p>Phone: <a href="tel:{{ data.phone }}">{{ data.phone|default:"+1234567890" }}</a></p>
+        <p class="links">
+            {% if data.github %}
+                <a href="{{ data.github }}"><i class="fab fa-github"></i>GitHub</a>
+            {% endif %}
+            {% if data.linkedin %}
+                | <a href="{{ data.linkedin }}"><i class="fab fa-linkedin"></i>LinkedIn</a>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const element = document.getElementById("cv-container");
+        const options = {
+            margin: 1,
+            filename: 'cv.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        document.getElementById("downloadbtn").addEventListener("click", function () {
+            html2pdf().from(element).set(options).save();
+        });
+    });
+</script>
+
+</body>
+</html>

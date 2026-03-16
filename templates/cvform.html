@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create CV</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="logo">PortaCV</div>
+    <ul class="nav-links">
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'maker' %}">Portfolio/Cv Maker</a></li>
+      <li><a href="{% url 'about' %}">About Us</a></li>
+    </ul>
+  </nav>
+
+  <section class="form-section">
+    <a href="{% url 'maker' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+    <h2>Create Your CV</h2>
+
+    <!-- ✅ FIXED FORM -->
+    <form action="{% url 'cvform' %}" method="POST">
+      {% csrf_token %}
+
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Enter your name" required>
+
+      <label>About Me</label>
+      <textarea name="about" placeholder="Write a short professional summary" required></textarea>
+
+      <div class="dynamic-input" id="education-section">
+        <label>Education</label>
+        <div class="input-list">
+          <div class="input-group">
+            <input type="text" name="education[]" placeholder="Enter your education , year">
+            <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-input" id="experience-section">
+        <label>Experience</label>
+        <div class="input-list">
+          <div class="input-group">
+            <input type="text" name="experience[]" placeholder="Job title, company, years">
+            <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-input" id="skills-section">
+        <label>Skills</label>
+        <div class="input-list">
+          <div class="input-group">
+            <input type="text" name="skills[]" placeholder="Enter a skill">
+            <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-input" id="projects-section">
+        <label>Projects</label>
+        <div class="input-list">
+          <div class="input-group">
+            <input type="text" name="projects[]" placeholder="Enter your project title">
+            <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dynamic-input">
+        <label>Contact Info</label>
+        <div class="input-group">
+          <input type="email" name="email" placeholder="Enter your Gmail" required>
+        </div>
+        <div class="input-group">
+          <input type="tel" name="phone" placeholder="Enter your phone number" required>
+        </div>
+      </div>
+
+      <label>GitHub Link</label>
+      <input type="url" name="github" placeholder="Enter your GitHub profile link">
+
+      <label>LinkedIn Link</label>
+      <input type="url" name="linkedin" placeholder="Enter your LinkedIn profile link">
+
+      <button type="submit" class="btn">
+        Proceed to Templates
+      </button>
+
+    </form>
+  </section>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      if (e.target.closest(".add-btn")) {
+        const group = e.target.closest(".input-group");
+        const list = group.parentElement;
+
+        const newGroup = document.createElement("div");
+        newGroup.className = "input-group";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = group.querySelector("input").placeholder;
+        input.name = group.querySelector("input").name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "remove-btn";
+        removeBtn.innerHTML = '<i class="fas fa-minus"></i>';
+
+        newGroup.appendChild(input);
+        newGroup.appendChild(removeBtn);
+
+        list.appendChild(newGroup);
+      }
+
+      if (e.target.closest(".remove-btn")) {
+        const group = e.target.closest(".input-group");
+        const list = group.parentElement;
+        if (list.querySelectorAll(".input-group").length > 1) {
+          group.remove();
+        } else {
+          group.querySelector("input").value = "";
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dummy CV</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f4f4;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    .cv-container {
+        max-width: 900px;
+        margin: 20px auto;
+        background: #fff;
+        padding: 20px 30px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+
+    .cv-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .cv-header h1 {
+        margin-bottom: 5px;
+        font-size: 2rem;
+        color: #333;
+        word-wrap: break-word;
+    }
+
+    .cv-header p {
+        font-style: italic;
+        color: #777;
+        word-wrap: break-word;
+    }
+
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        color: #ffd93d;
+        border-bottom: 2px solid #ffd93d;
+        display: inline-block;
+        padding-bottom: 3px;
+    }
+
+    .section ul {
+        list-style: disc inside;
+        padding-left: 10px;
+    }
+
+    .contact-info a {
+        text-decoration: none;
+        color: #333;
+        word-wrap: break-word;
+    }
+
+    .contact-info a:hover {
+        color: #ffd93d;
+    }
+
+    .links i {
+        margin-right: 6px;
+    }
+
+    .back-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        background: #ffd93d;
+        color: #333;
+        padding: 6px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: bold;
+        transition: background 0.3s;
+        z-index: 999;
+    }
+
+    .back-btn:hover {
+        background: #333;
+        color: #fff;
+    }
+
+    @media (max-width: 768px) {
+        .cv-container {
+            padding: 15px 20px;
+            margin: 10px;
+        }
+
+        .cv-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .section h2 {
+            font-size: 1rem;
+        }
+
+        .back-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<a href="{% url 'templates' %}" class="back-btn">← Back to Templates</a>
+
+<div class="cv-container">
+    <div class="cv-header" id="name-section">
+        <h1 id="name">John Doe</h1>
+        <p id="about">A passionate software engineer with experience in web development.</p>
+    </div>
+
+    <div class="section" id="education-section">
+        <h2>Education</h2>
+        <ul>
+            <li>BSc Computer Science - XYZ University (2020-2024)</li>
+        </ul>
+    </div>
+
+    <div class="section" id="experience-section">
+        <h2>Experience</h2>
+        <ul>
+            <li>Frontend Developer at ABC Company (2024-Present)</li>
+            <li>Intern at Tech Solutions (2023)</li>
+        </ul>
+    </div>
+
+    <div class="section" id="skills-section">
+        <h2>Skills</h2>
+        <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>React, Node.js</li>
+            <li>SQL, MongoDB</li>
+        </ul>
+    </div>
+
+    <div class="section" id="projects-section">
+        <h2>Projects</h2>
+        <ul>
+            <li>Portfolio Website - <a href="#">Live Link</a></li>
+            <li>Task Manager App - <a href="#">GitHub</a></li>
+        </ul>
+    </div>
+
+    <div class="section contact-info" id="contact-section">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:johndoe@example.com">johndoe@example.com</a></p>
+        <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+        <p class="links">
+            <a href="#"><i class="fab fa-github"></i>GitHub</a> |
+            <a href="#"><i class="fab fa-linkedin"></i>LinkedIn</a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

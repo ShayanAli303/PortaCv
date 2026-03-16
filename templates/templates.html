@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Template</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    /* Back Button */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: #ffd93d;
+      color: #333;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .back-btn:hover {
+      background: #333;
+      color: #fff;
+    }
+
+    /* Grid for templates */
+    .templates-grid {
+      max-width: 800px;
+      margin: 80px auto 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    /* Template card */
+    .template-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding-bottom: 20px;
+      text-align: center;
+    }
+    .template-card img {
+      width: 100%;
+      display: block;
+    }
+
+    /* Title */
+    .template-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 15px 0;
+      color: #333;
+    }
+
+    /* Buttons container */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    /* Buttons */
+    .preview-btn {
+      background: #28a745;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .preview-btn:hover {
+      background: #218838;
+    }
+
+    .use-btn {
+      background: #007bff;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .use-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+<a href="{% url 'cvform' %}" class="back-btn">← Back to Form</a>
+
+<div class="templates-grid">
+  <div class="template-card">
+    <img src="{% static 'images/cv1.png' %}" alt="CV Template 1">
+    <div class="template-title">Minimalist CV Template</div>
+    <div class="buttons">
+      <a href="{% url 'cv1' %}" class="preview-btn">View</a>
+      <a href="{% url 'cv1render' %}" class="use-btn">Use this</a>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <img src="{% static 'images/cv2.png' %}" alt="CV Template 2">
+    <div class="template-title">Professional CV Template</div>
+    <div class="buttons">
+      <a href="{% url 'cv2' %}" class="preview-btn">View</a>
+      <a href="{% url 'cv2render' %}" class="use-btn">Use this</a>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <img src="{% static 'images/cv3.png' %}" alt="CV Template 3">
+    <div class="template-title">Dark Themed CV Template</div>
+    <div class="buttons">
+      <a href="{% url 'cv3' %}" class="preview-btn">View</a>
+      <a href="{% url 'cv3render' %}" class="use-btn">Use this</a>
+    </div>
+  </div>
+
+  <div class="template-card">
+    <img src="{% static 'images/cv4.png' %}" alt="CV Template 4">
+    <div class="template-title">Modern CV Template</div>
+    <div class="buttons">
+      <a href="{% url 'cv4' %}" class="preview-btn">View</a>
+      <a href="{% url 'cv4render' %}" class="use-btn">Use this</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

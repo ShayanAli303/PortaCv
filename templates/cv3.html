@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dummy CV - Two Column</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #fafafa;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+.cv-container {
+  max-width: 1100px;
+  margin: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  overflow: hidden;
+}
+.cv-sidebar {
+  background: #2c3e50;
+  color: #ecf0f1;
+  padding: 30px 25px;
+}
+.cv-sidebar h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+.cv-sidebar p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+.cv-sidebar .section h2 {
+  font-size: 1.1rem;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  color: #3498db;
+}
+.cv-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cv-sidebar ul li {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.cv-main {
+  padding: 40px;
+}
+.cv-main .section {
+  margin-bottom: 30px;
+}
+.cv-main .section h2 {
+  font-size: 1.3rem;
+  color: #3498db;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+.cv-main .section ul {
+  list-style: disc inside;
+  padding-left: 10px;
+}
+.links a {
+  display: inline-block;
+  margin-right: 15px;
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 500;
+}
+.links a:hover { text-decoration: underline; }
+.links a i { margin-right: 6px; }
+
+.back-btn, .download-btn {
+  position: fixed;
+  top: 20px;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.3s;
+  z-index: 999;
+}
+.back-btn { left: 20px; background: #ffd93d; color: #333; }
+.back-btn:hover { background: #333; color: #fff; }
+.download-btn:hover { background: #333; color: #fff; }
+
+@media (max-width: 900px){
+  .cv-container { grid-template-columns: 1fr; }
+  .cv-main { padding: 20px; }
+  .cv-sidebar { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<a href="{% url 'templates' %}" class="back-btn">← Back</a>
+
+<div class="cv-container" id="cvContent">
+  <!-- Sidebar -->
+  <div class="cv-sidebar">
+    <div id="name-section">
+      <h1 id="name">Michael Johnson</h1>
+      <p id="about">Innovative software engineer with a strong background in full-stack development.</p>
+    </div>
+
+    <div class="section" id="skills-section">
+      <h2>Skills</h2>
+      <ul>
+        <li>Java, Spring Boot</li>
+        <li>React, Node.js</li>
+        <li>PostgreSQL, MongoDB</li>
+      </ul>
+    </div>
+
+    <div class="section contact-info" id="contact-section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:michaelj@example.com">michaelj@example.com</a></p>
+      <p>Phone: <a href="tel:+19876543210">+1 987 654 3210</a></p>
+      <p class="links">
+        <a href="#"><i class="fab fa-github"></i>GitHub</a><br>
+        <a href="#"><i class="fab fa-linkedin"></i>LinkedIn</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="cv-main">
+    <div class="section" id="education-section">
+      <h2>Education</h2>
+      <ul>
+        <li>Bachelor in Computer Science - DEF University (2018-2022)</li>
+      </ul>
+    </div>
+
+    <div class="section" id="experience-section">
+      <h2>Experience</h2>
+      <ul>
+        <li>Software Developer at NextGen Tech (2022-Present)</li>
+        <li>Intern at CloudSoft (2021)</li>
+      </ul>
+    </div>
+
+    <div class="section" id="projects-section">
+      <h2>Projects</h2>
+      <ul>
+        <li>E-commerce Platform - <a href="#">Live Link</a></li>
+        <li>Chat Application - <a href="#">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+
+const sections = [
+  {id:'name-section', contentIds:['name','about']},
+  {id:'education-section', contentIds:[]},
+  {id:'experience-section', contentIds:[]},
+  {id:'skills-section', contentIds:[]},
+  {id:'projects-section', contentIds:[]},
+  {id:'contact-section', contentIds:[]}
+];
+sections.forEach(sec=>{
+  const sectionEl = document.getElementById(sec.id);
+  let hasContent=false;
+  if(sec.contentIds.length>0){
+    sec.contentIds.forEach(cid=>{
+      const el = document.getElementById(cid);
+      if(el && el.textContent.trim()!=='') hasContent=true;
+    });
+  }else{
+    if(sectionEl && sectionEl.textContent.trim()!=='') hasContent=true;
+  }
+  if(!hasContent && sectionEl) sectionEl.style.display='none';
+});
+</script>
+</body>
+</html>

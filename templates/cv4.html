@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish CV</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1abc9c, #16a085);
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    header h3 {
+      font-weight: 400;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 30% 70%;
+    }
+
+    .left {
+      background: #f0fdfb;
+      padding: 25px;
+      border-right: 2px solid #e0e0e0;
+    }
+
+    .right {
+      padding: 25px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #16a085;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #16a085;
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .contact li, .links li {
+      font-size: 0.95rem;
+    }
+
+    .skills li {
+      background: #16a085;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 5px 5px 0 0;
+      font-size: 0.85rem;
+    }
+
+    .right .section p, .right .section li {
+      font-size: 0.95rem;
+    }
+
+    .job {
+      margin-bottom: 18px;
+    }
+
+    .job h3 {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    .job span {
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    .job p {
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+    .back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #ffd93d;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s;
+  }
+  .back-btn:hover {
+    background: #333;
+    color: #fff;
+  }
+  </style>
+</head>
+<body>
+    <a href="../templates.html" class="back-btn">← Back to Templates</a>
+  <div class="container">
+    <header>
+      <h1>Shayan Ali</h1>
+      <h3>Software Engineering Student | Python & Java Developer</h3>
+    </header>
+
+    <div class="content">
+      <!-- Left column -->
+      <div class="left">
+        <div class="section contact">
+          <h2>Contact</h2>
+          <ul>
+            <li>Email: shayan@email.com</li>
+            <li>Phone: 0330-2165751</li>
+            <li>Location: Karachi, Pakistan</li>
+          </ul>
+        </div>
+
+        <div class="section skills">
+          <h2>Skills</h2>
+          <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>SQL</li>
+            <li>HTML/CSS</li>
+            <li>JavaScript</li>
+            <li>DSA</li>
+          </ul>
+        </div>
+
+        <div class="section links">
+          <h2>Links</h2>
+          <ul>
+            <li>GitHub: github.com/ShayanAli303</li>
+            <li>LinkedIn: linkedin.com/in/shayan-ali-se</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right">
+        <div class="section about">
+          <h2>About Me</h2>
+          <p>Punctual, hardworking, and creative software engineering student with a strong motivation to learn about continuous advancements in technology.</p>
+        </div>
+
+        <div class="section experience">
+          <h2>Experience</h2>
+          <div class="job">
+            <h3>Frontend Developer Intern <span>— ABC Company</span></h3>
+            <span>June 2024 - August 2024</span>
+            <p>Worked on responsive web designs, implemented reusable components, and optimized performance.</p>
+          </div>
+          <div class="job">
+            <h3>Personal Projects</h3>
+            <span>2023 - Present</span>
+            <p>Built multiple projects including a restaurant e-commerce website (YumYumGo), a TrackGrade exam management system, and memory games.</p>
+          </div>
+        </div>
+
+        <div class="section education">
+          <h2>Education</h2>
+          <p>BS Software Engineering, Sir Syed University of Engineering and Technology (2023 - 2027)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
