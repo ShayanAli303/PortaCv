@@ -25,9 +25,9 @@ SECRET_KEY = 'django-insecure-@g(1317*6v2r6n@=p(-7@(meol^=xi-its207k)1a#i2g-f@1b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['portacv.up.railway.app']
 
-
+CSRF_TRUSTED_ORIGINS = ['https://portacv.up.railway.app']
 # Application definition
 
 INSTALLED_APPS = [
