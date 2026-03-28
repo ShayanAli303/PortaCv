@@ -9,103 +9,112 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-  <nav class="navbar">
-      <div class="logo">PortaCV</div>
-      <ul class="nav-links">
-          <li><a href="{% url 'index' %}">Home</a></li>
-          <li><a href="{% url 'maker' %}">Portfolio/Cv Maker</a></li>
-          <li><a href="{% url 'about' %}">About Us</a></li>
-      </ul>
-  </nav>
 
-  <section class="form-section">
-      <a href="{% url 'maker' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
-      <h2>Create Your Portfolio</h2>
+<nav class="navbar">
+    <div class="logo">PortaCV</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'maker' %}">Portfolio/Cv Maker</a></li>
+        <li><a href="{% url 'about' %}">About</a></li>
+    </ul>
+</nav>
 
-      <form>
-          <label>Full Name</label>
-          <input type="text" placeholder="Enter your name">
+<section class="form-section">
+    <a href="{% url 'maker' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+    <h2>Create Your Portfolio</h2>
 
-          <label>About Me</label>
-          <textarea placeholder="Write something about yourself"></textarea>
+    <form method="POST" action ="{% url 'portfolio_form' %}">
+        {% csrf_token %}
 
-          <div class="dynamic-input" id="skills-section">
-              <label>Skills</label>
-              <div class="input-list">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your name">
+
+        <label>About Me</label>
+        <textarea name="about" placeholder="Write something about yourself"></textarea>
+
+        <!-- SKILLS -->
+        <div class="dynamic-input">
+            <label>Skills</label>
+            <div class="input-list">
                 <div class="input-group">
-                  <input type="text" placeholder="Enter a skill">
-                  <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+                    <input type="text" name="skills" placeholder="Enter a skill">
+                    <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
                 </div>
-              </div>
-          </div>
+            </div>
+        </div>
 
-          <div class="dynamic-input" id="projects-section">
-              <label>Projects</label>
-              <div class="input-list">
+        <!-- PROJECTS -->
+        <div class="dynamic-input">
+            <label>Projects</label>
+            <div class="input-list">
+
                 <div class="input-group">
-                  <input type="text" placeholder="Enter your Project + Link">
-                  <input type="text" placeholder="Enter Project Description">
-                  <button type="button" class="add-btn"><i class="fas fa-plus"></i></button>
+
+                    <div class="row">
+                        <input type="text" name="project_name" placeholder="Project Name">
+                        <input type="url" name="project_link" placeholder="Project Link">
+                    </div>
+
+                    <div class="row">
+                        <input type="text" name="project_desc" placeholder="Project Description">
+                    </div>
+
+                    <button type="button" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+
                 </div>
-              </div>
-          </div>
 
-          <div class="dynamic-input">
-              <label>Contact Info</label>
-              <div class="input-group">
-                <input type="email" placeholder="Enter your Gmail">
-              </div>
-              <div class="input-group">
-                <input type="tel" placeholder="Enter your phone number">
-              </div>
-          </div>
+            </div>
+        </div>
 
-          <label>GitHub Link</label>
-          <input type="url" placeholder="Enter your GitHub profile link">
+        <!-- CONTACT -->
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your Gmail">
 
-          <label>LinkedIn Link</label>
-          <input type="url" placeholder="Enter your LinkedIn profile link">
+        <label>Phone</label>
+        <input type="tel" name="phone" placeholder="Enter your phone number">
 
-          <button type="submit" class="btn">Proceed to Templates</button>
-      </form>
-  </section>
+        <label>GitHub Link</label>
+        <input type="url" name="github" placeholder="Enter your GitHub profile link">
 
-  <script>
-    document.addEventListener("click", function(e) {
-      // ADD new input
-      if (e.target.closest(".add-btn")) {
-        const group = e.target.closest(".input-group");
-        const list = group.parentElement;
+        <label>LinkedIn Link</label>
+        <input type="url" name="linkedin" placeholder="Enter your LinkedIn profile link">
 
-        const newGroup = document.createElement("div");
-        newGroup.className = "input-group";
+        <button type="submit" class="btn">Proceed to Templates</button>
+    </form>
+</section>
 
-        const input = document.createElement("input");
-        input.type = "text";
-        input.placeholder = group.querySelector("input").placeholder;
+<script>
+document.addEventListener("click", function(e) {
 
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "remove-btn";
-        removeBtn.innerHTML = '<i class="fas fa-minus"></i>';
+  if (e.target.closest(".add-btn")) {
+    const group = e.target.closest(".input-group");
+    const list = group.parentElement;
 
-        newGroup.appendChild(input);
-        newGroup.appendChild(removeBtn);
+    const newGroup = group.cloneNode(true);
 
-        list.appendChild(newGroup);
-      }
+    newGroup.querySelectorAll("input").forEach(input => input.value = "");
 
-      // REMOVE input
-      if (e.target.closest(".remove-btn")) {
-        const group = e.target.closest(".input-group");
-        const list = group.parentElement;
-        if (list.querySelectorAll(".input-group").length > 1) {
-          group.remove();
-        } else {
-          group.querySelector("input").value = "";
-        }
-      }
-    });
-  </script>
+    const btn = newGroup.querySelector("button");
+    btn.classList.remove("add-btn");
+    btn.classList.add("remove-btn");
+    btn.innerHTML = '<i class="fas fa-minus"></i>';
+
+    list.appendChild(newGroup);
+  }
+
+  if (e.target.closest(".remove-btn")) {
+    const group = e.target.closest(".input-group");
+    const list = group.parentElement;
+
+    if (list.querySelectorAll(".input-group").length > 1) {
+      group.remove();
+    }
+  }
+
+});
+</script>
+
 </body>
 </html>
