@@ -1,0 +1,254 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Zayan Ahmed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0c10;
+            --accent: #6366f1; /* Indigo */
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Abstract Animated Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Fixed Icon Box to prevent compression */
+        .icon-box {
+            background: rgba(99, 102, 241, 0.1);
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            color: var(--accent);
+            font-size: 1.4rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            flex-shrink: 0; /* Prevents compression */
+        }
+
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.1);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 8px 18px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #818cf8;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: gap 0.3s;
+        }
+        
+        .project-link-btn:hover {
+            gap: 12px;
+            color: #a855f7;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+<div class="p-6">
+    <a href="{% url 'portfolio_templates' %}" class="glass px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all">← Back</a>
+</div>
+    <div class="mesh-bg"></div>
+
+    <main class="max-w-4xl mx-auto px-6 py-20">
+        
+        <!-- Hero Section (Name & About) -->
+        <header class="text-center mb-24" data-aos="fade-up">
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-8 tracking-tighter">
+                I am <span class="gradient-text">Zayan Ahmed</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-2xl mx-auto">
+                Software Engineer from Karachi, Pakistan. I specialize in building robust backend systems and modern web architectures.
+            </p>
+        </header>
+
+        <!-- Skills Section -->
+        <section class="mb-24" data-aos="fade-up">
+            <h2 class="text-sm uppercase tracking-[0.3em] text-indigo-400 font-bold mb-10 text-center">Technical Skills</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <!-- Using data from skills list -->
+                <span class="skill-tag">Python / Django</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">REST Framework</span>
+                <span class="skill-tag">Redis</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Cloud Deployment</span>
+                <span class="skill-tag">React.js</span>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="mb-24">
+            <h2 class="text-sm uppercase tracking-[0.3em] text-indigo-400 font-bold mb-10" data-aos="fade-right">Featured Projects</h2>
+            <div class="grid gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card p-8 group" data-aos="fade-up">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold group-hover:text-indigo-400 transition">Indus Ledger (FinTech)</h3>
+                        <div class="h-px flex-grow mx-4 mt-4 bg-white/10"></div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        A secure micro-ledger system designed for regional payment processing, utilizing high-performance API endpoints for rapid transactions.
+                    </p>
+                    <a href="https://github.com/zayan-ahmed/indus-ledger" target="_blank" class="project-link-btn">
+                        View Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card p-8 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold group-hover:text-indigo-400 transition">Market-Connect AI</h3>
+                        <div class="h-px flex-grow mx-4 mt-4 bg-white/10"></div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        AI-powered supply chain optimizer for local distributors, providing predictive analytics for inventory management.
+                    </p>
+                    <a href="https://github.com/zayan-ahmed/market-connect" target="_blank" class="project-link-btn">
+                        View Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Links Section -->
+        <section class="grid md:grid-cols-2 gap-8" data-aos="zoom-in">
+            <!-- Contact Details -->
+            <div class="glass-card p-8">
+                <h3 class="text-sm font-bold mb-8 text-indigo-400 uppercase tracking-[0.2em]">Contact Channels</h3>
+                <div class="space-y-8">
+                    <!-- Email -->
+                    <a href="mailto:zayan.dev@example.pk" class="flex items-center gap-5 group">
+                        <div class="icon-box group-hover:bg-indigo-500/20 transition">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-xs text-gray-500 font-bold uppercase block mb-1">Email</span>
+                            <span class="text-lg font-semibold truncate group-hover:text-indigo-400 transition block">zayan.dev@example.pk</span>
+                        </div>
+                    </a>
+                    <!-- Phone -->
+                    <div class="flex items-center gap-5">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-gray-500 font-bold uppercase block mb-1">WhatsApp / Call</span>
+                            <span class="text-lg font-semibold">+92 321 4567890</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Presence -->
+            <div class="glass-card p-8">
+                <h3 class="text-sm font-bold mb-8 text-indigo-400 uppercase tracking-[0.2em]">Network & Code</h3>
+                <div class="space-y-8">
+                    <!-- GitHub -->
+                    <a href="https://github.com/zayan-ahmed" target="_blank" class="flex items-center gap-5 group">
+                        <div class="icon-box group-hover:bg-indigo-500/20 transition">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-xs text-gray-500 font-bold uppercase block mb-1">GitHub</span>
+                            <span class="text-lg font-semibold truncate group-hover:text-indigo-400 transition block">github.com/zayan-ahmed</span>
+                        </div>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com/in/zayanahmed-pk" target="_blank" class="flex items-center gap-5 group">
+                        <div class="icon-box group-hover:bg-indigo-500/20 transition">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="text-xs text-gray-500 font-bold uppercase block mb-1">LinkedIn</span>
+                            <span class="text-lg font-semibold truncate group-hover:text-indigo-400 transition block">linkedin.com/in/zayanahmed-pk</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="mt-32 text-center text-gray-600 text-sm">
+            <p>&copy; 2024 Created By PortaCv</p>
+        </footer>
+
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+</html>
