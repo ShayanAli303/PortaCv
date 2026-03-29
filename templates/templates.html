@@ -8,7 +8,8 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f4f4f4;
+      background: url({% static 'images/bg2.png' %}) no-repeat center center fixed;
+      background-size: cover;
       margin: 0;
       padding: 40px 20px;
     }
@@ -26,6 +27,7 @@
       font-size: 14px;
       font-weight: bold;
       transition: background 0.3s;
+      border : 2px solid rgba(0, 0, 0, 0.3); /* subtle border */
     }
     .back-btn:hover {
       background: #333;
@@ -34,26 +36,34 @@
 
     /* Grid for templates */
     .templates-grid {
-      max-width: 800px;
-      margin: 80px auto 0;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
+  max-width: 900px;
+  margin: 80px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
 
     /* Template card */
     .template-card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      padding-bottom: 20px;
-      text-align: center;
-    }
-    .template-card img {
-      width: 100%;
-      display: block;
-    }
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(1,1,1,2);
+  border: 2px solid rgba(0, 0, 0, 0.3); /* subtle border */
+  transition: transform 0.3s, box-shadow 0.3s;
+  padding-bottom: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.template-card img {
+  width: 100%;
+  height: 180px; /* fixed height */
+  object-fit: cover; /* maintain aspect ratio and cover area */
+  display: block;
+}
 
     /* Title */
     .template-title {
