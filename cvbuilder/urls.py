@@ -18,5 +18,11 @@ urlpatterns = [
     path("cv3render/", views.cv3render, name="cv3render"),
     path("cv4render/", views.cv4render, name="cv4render"),
 
+    path('portfolio/', views.portfolio_form, name='portfolio_form'),
+    path('portfolio/templates/', views.portfolio_templates, name='portfolio_templates'),
+    path('portfolio/templates/port1/', views.port1, name='port1'),
+    path('portfolio/templates/port1/render/', views.port1render, name='port1render'),
+    path('portfolio/templates/port2/', views.port2, name='port2'),
+    path('portfolio/templates/port2/render/', views.port2render, name='port2render'),
 
 ]
