@@ -81,3 +81,60 @@ def cv4render(request):
         return redirect('maker')
 
     return render(request, "cv4render.html", {'data': data})
+
+
+def portfolio_form(request):
+    if request.method == "POST":
+
+        data = {
+            'name': request.POST.get('name'),
+            'about': request.POST.get('about'),
+            'email': request.POST.get('email'),
+            'phone': request.POST.get('phone'),
+            'github': request.POST.get('github'),
+            'linkedin': request.POST.get('linkedin'),
+            'skills': [],
+            'projects': []
+        }
+
+        # SKILLS
+        skills = request.POST.getlist('skills')
+        data['skills'] = [s for s in skills if s.strip() != ""]
+
+        # PROJECTS
+        names = request.POST.getlist('project_name')
+        links = request.POST.getlist('project_link')
+        descs = request.POST.getlist('project_desc')
+
+        for i in range(len(names)):
+            if names[i].strip() != "":   # ignore empty projects
+                data['projects'].append({
+                    'name': names[i],
+                    'link': links[i],
+                    'desc': descs[i]
+                })
+
+        # SESSION SAVE
+        request.session['portfolio_data'] = data
+
+        return redirect('portfolio_templates')
+
+    return render(request, 'portfolioform.html')
+
+
+def portfolio_templates(request):
+    data = request.session.get('portfolio_data', {})
+    return render(request, 'portfoliotemplates/porttemplates.html', {'data': data})
+# views.py
+
+def port1(request):
+    return render(request, 'portfoliotemplates/port1.html')
+
+def port1render(request):
+    return render(request, 'portfoliotemplates/port1render.html', {'data': request.session.get('portfolio_data', {})})
+
+def port2(request):
+    return render(request, 'portfoliotemplates/port2.html')
+
+def port2render(request):
+    return render(request, 'portfoliotemplates/port2render.html', {'data': request.session.get('portfolio_data', {})})
