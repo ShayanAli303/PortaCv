@@ -22,21 +22,22 @@ body { font-family: 'Roboto', sans-serif; background:#fafafa; color:#333; margin
 .links a { display:inline-block; margin-right:15px; color: #fff; text-decoration:none; font-weight:500; }
 .links a:hover { text-decoration:underline; color: #fff; }
 .links a i { margin-right:6px; }
-.cv-sidebar .links a {
-    color: #fff !important;   /* force white color */
-    text-decoration: none !important;  /* remove underline */
-}
 
-.cv-sidebar .links a:hover {
-    color: #fff !important;   /* keep white on hover */
-    text-decoration: underline !important; /* optional underline */
-}
 .back-btn, .download-btn { position:fixed; top:20px; padding:8px 15px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:bold; transition:background 0.3s; z-index:999; }
 .back-btn { left:20px; background:#ffd93d; color:#333; }
 .download-btn { right:20px;  background:#ffd93d; color:#333; }
 .back-btn:hover { background:#333;color:#fff; }
 .download-btn:hover { background:#333;color:#fff; }
+.cv-sidebar a {
+  color: #fff;        /* white text */
+  text-decoration: none; /* remove underline */
+  font-weight: 500;
+}
 
+.cv-sidebar a:hover {
+  color: #fff;        /* stay white on hover */
+  text-decoration: underline; /* optional hover underline for click feedback */
+}
 @media (max-width:900px){ .cv-container{ grid-template-columns:1fr; } .cv-main{ padding:20px; } .cv-sidebar{ padding:20px; } }
 </style>
 </head>
