@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ATS Friendly CV</title>
+<title>{{ data.name }} - CV</title>
 <style>
   body {
     font-family: Arial, Helvetica, sans-serif;
@@ -61,7 +61,7 @@
     z-index: 999;
   }
   .back-btn { left: 20px; background: #ffd93d; color: #333; }
-  .download-btn { right: 20px; background: #ffd93d; color: #333; }
+  .download-btn { right: 20px; background: #4CAF50; color: #fff; }
   .back-btn:hover { background: #333; color: #fff; }
   .download-btn:hover { background: #333; color: #fff; }
 
@@ -69,78 +69,84 @@
     body { margin: 10px; }
     h1 { font-size: 22px; }
     .section h2 { font-size: 16px; }
-    .back-btn, .download-btn { font-size: 12px; padding: 5px 10px; }
+    .back-btn, { font-size: 12px; padding: 5px 10px; }
   }
 </style>
 </head>
 <body>
 
-<a href="{% url 'templates' %}" class="back-btn">← Back</a>
-<button class="download-btn" id="downloadBtn">Download PDF</button>
+<a href="{% url 'templates_page' %}" class="back-btn">← Back</a>
+<a href="#" class="download-btn" onclick="downloadPDF()">Download PDF</a>
 
 <div class="cv-container" id="cvContent">
   <div id="name-section">
-    <h1 id="name">Jane Smith</h1>
-    <p id="about">Detail-oriented software engineer with expertise in backend systems and cloud computing.</p>
+    <h1 id="name">{{ data.name }}</h1>
+    <p id="about">{{ data.about }}</p>
   </div>
 
   <div class="section" id="contact-section">
     <h2>Contact</h2>
-    <p>Email: janesmith@example.com</p>
-    <p>Phone: +1 555 123 4567</p>
-    <p>GitHub: <a href="#">github.com/janesmith</a></p>
-    <p>LinkedIn: <a href="#">linkedin.com/in/janesmith</a></p>
+    <p>Email: {{ data.email }}</p>
+    <p>Phone: {{ data.phone }}</p>
+    {% if data.github %}
+    <p>GitHub: <a href="{{ data.github }}" target="_blank">{{ data.github }}</a></p>
+    {% endif %}
+    {% if data.linkedin %}
+    <p>LinkedIn: <a href="{{ data.linkedin }}" target="_blank">{{ data.linkedin }}</a></p>
+    {% endif %}
   </div>
 
   <div class="section" id="skills-section">
     <h2>Skills</h2>
     <ul>
-      <li>Python, Java</li>
-      <li>REST APIs, Microservices</li>
-      <li>AWS, Docker, Kubernetes</li>
+      {% for skill in data.skills %}
+        <li>{{ skill }}</li>
+      {% empty %}
+        <li>No skills added.</li>
+      {% endfor %}
     </ul>
   </div>
 
   <div class="section" id="experience-section">
     <h2>Experience</h2>
     <ul>
-      <li>Software Engineer – CloudWorks Inc. (2022–Present)</li>
-      <li>Backend Developer Intern – DataHub Solutions (2021)</li>
+      {% for exp in data.experience %}
+        <li>{{ exp }}</li>
+      {% empty %}
+        <li>No experience added.</li>
+      {% endfor %}
     </ul>
   </div>
 
   <div class="section" id="education-section">
     <h2>Education</h2>
     <ul>
-      <li>BSc Computer Science – XYZ University (2018–2022)</li>
+      {% for edu in data.education %}
+        <li>{{ edu }}</li>
+      {% empty %}
+        <li>No education added.</li>
+      {% endfor %}
     </ul>
   </div>
 
   <div class="section" id="projects-section">
     <h2>Projects</h2>
     <ul>
-      <li>Task Management System – GitHub</li>
-      <li>Weather API Service – GitHub</li>
+      {% for proj in data.projects %}
+        <li>{{ proj }}</li>
+      {% empty %}
+        <li>No projects added.</li>
+      {% endfor %}
     </ul>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="{% static 'js/script.js' %}"></script>
 <script>
-document.getElementById("downloadBtn").addEventListener("click", function () {
-  const element = document.getElementById("cvContent");
-  const opt = {
-    margin: 0.5,
-    filename: 'CV.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { scale: 2 },
-    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-  };
-  html2pdf().set(opt).from(element).save();
-});
-</script>
+function downloadPDF() {
+    alert('PDF download feature coming soon!');
+}
 
-<script>
 const sections = [
   {id: 'name-section', contentIds: ['name','about']},
   {id: 'education-section', contentIds: []},
