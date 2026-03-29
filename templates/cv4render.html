@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stylish CV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7fa; color: #333; line-height: 1.6; }
+    .container { max-width: 900px; margin: 40px auto; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; }
+    header { background: linear-gradient(135deg, #1abc9c, #16a085); color: #fff; padding: 30px; text-align: center; }
+    header h1 { font-size: 2.5rem; margin-bottom: 8px; }
+    header h3 { font-weight: 400; font-size: 1.2rem; opacity: 0.9; }
+    .content { display: grid; grid-template-columns: 30% 70%; }
+    .left { background: #f0fdfb; padding: 25px; border-right: 2px solid #e0e0e0;  word-wrap: break-word;  /* wrap long words */
+  overflow-wrap: anywhere; /* better support for very long links */ }
+    .right { padding: 25px; }
+    .section { margin-bottom: 25px; }
+    .section h2 { font-size: 1.1rem; margin-bottom: 12px; color: #16a085; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #16a085; display: inline-block; padding-bottom: 4px; }
+    ul { list-style: none; }
+    ul li { margin-bottom: 10px; }
+    .contact li, .links li { font-size: 0.95rem; }
+    .skills li { background: #16a085; color: #fff; padding: 6px 10px; border-radius: 6px; display: inline-block; margin: 5px 5px 0 0; font-size: 0.85rem; }
+    .right .section p, .right .section li { font-size: 0.95rem; }
+    .job { margin-bottom: 18px; }
+    .job h3 { font-size: 1rem; font-weight: bold; margin-bottom: 3px; }
+    .job span { font-size: 0.85rem; color: #777; }
+    .job p { font-size: 0.9rem; margin-top: 5px; }
+    .back-btn { position: absolute; top: 20px; left: 20px; background: #ffd93d; color: #333; padding: 8px 15px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold; transition: background 0.3s; }
+    .back-btn:hover { background: #333; color: #fff; }
+    .download-btn { position: absolute; top: 20px; right:20px;  background:#ffd93d; color:#333; padding:8px 15px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:bold; transition:background 0.3s; }
+    .download-btn:hover { background:#333;color:#fff; }
+    @media (max-width:900px){ .cv-container{ grid-template-columns:1fr; } .cv-main{ padding:20px; } .cv-sidebar{ padding:20px; } }
+
+  </style>
+</head>
+<body>
+  <a href="{% url 'templates' %}" class="back-btn">← Back to Templates</a>
+  <button id="downloadBtn" class="download-btn">Download PDF</button>
+  <div class="container">
+    <header>
+      <h1>{{ data.name }}</h1>
+      <h3>{{ data.about }}</h3>
+    </header>
+
+    <div class="content">
+      <!-- Left column -->
+      <div class="left">
+        <div class="section contact">
+          <h2>Contact</h2>
+          <ul>
+            {% if data.email %}<li>Email: {{ data.email }}</li>{% endif %}
+            {% if data.phone %}<li>Phone: {{ data.phone }}</li>{% endif %}
+          </ul>
+        </div>
+
+        <div class="section skills">
+          <h2>Skills</h2>
+          <ul>
+            {% for skill in data.skills %}
+              <li>{{ skill }}</li>
+            {% empty %}
+              <li>No skills added</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="section links">
+          <h2>Links</h2>
+          <ul>
+            {% if data.github %}<li>GitHub: {{ data.github }}</li>{% endif %}
+            {% if data.linkedin %}<li>LinkedIn: {{ data.linkedin }}</li>{% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right">
+        <div class="section about">
+          <h2>About Me</h2>
+          <p>{{ data.about }}</p>
+        </div>
+
+        <div class="section experience">
+          <h2>Experience</h2>
+          {% for exp in data.experience %}
+          <div class="job">
+            <h3>{{ exp.title }} {% if exp.company %}<span>— {{ exp.company }}</span>{% endif %}</h3>
+            {% if exp.duration %}<span>{{ exp.duration }}</span>{% endif %}
+            {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+          </div>
+          {% empty %}
+          <p>No experience added</p>
+          {% endfor %}
+        </div>
+
+        <div class="section education">
+          <h2>Education</h2>
+          {% for edu in data.education %}
+          <p>{{ edu.degree }}{% if edu.institution %}, {{ edu.institution }}{% endif %} ({{ edu.year }})</p>
+          {% empty %}
+          <p>No education added</p>
+          {% endfor %}
+        </div>
+
+        <div class="section projects">
+          <h2>Projects</h2>
+          <ul>
+            {% for project in data.projects %}
+              <li>{{ project }}</li>
+            {% empty %}
+              <li>No projects added</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("downloadBtn").addEventListener("click", function(){
+  const element=document.getElementById("cvContent");
+  html2pdf().set({margin:0.5, filename:'{{ data.name|default:"CV" }}.pdf', image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2}, jsPDF:{unit:'in', format:'letter', orientation:'portrait'}}).from(element).save();
+});
+  </script>
+</body>
+</html>
